@@ -84,4 +84,4 @@ MediHealth 并不试图替代医生。
 
 这就是 MediHealth Agent。
 
-[查看两周复查小结](reports/follow-up.pdf)　·　[返回介绍页](README.md)
+[查看两周复查小结](https://2x2xz.github.io/MediHealthAgent/reports/follow-up.pdf)　·　[返回介绍页](README.md)
