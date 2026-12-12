@@ -1,6 +1,6 @@
 # MediHealth Agent · 影片文字版
 
-[返回介绍页](README.md)　·　[观看影片](https://2x2xz.github.io/MediHealthAgent/assets/MediHealth-Agent.mp4)　·　[下载 SRT 字幕](https://github.com/2x2xz/MediHealthAgent/raw/refs/heads/main/assets/MediHealth.zh.srt)
+[返回介绍页](README.md)　·　[观看影片](https://2x2xz.github.io/MediHealthAgent/assets/MediHealth-Agent.mp4)　·　[下载 SRT 字幕](https://2x2xz.github.io/MediHealthAgent/assets/MediHealth.zh.srt)
 
 以下为影片旁白。片中人物、检查和随访均为模拟案例，原始信号分析使用独立的合成数据。
 
