@@ -36,11 +36,27 @@
       background: #d9f1eb; color: #09554e; font: inherit; font-weight: 600;
       cursor: pointer; white-space: nowrap; font-size: 15px;
     }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    .download, .install { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 24px; min-height: 44px; padding: 0 18px; background: #162e49; color: white; text-decoration: none; white-space: nowrap; font-size: 15px; font-weight: 600 }
+    .download:hover, .install:hover { background: #224666 }
+    .download svg { width: 19px; height: 19px }
+    dialog { width: min(424px, calc(100% - 32px)); color: inherit; border: 0; border-radius: 22px; padding: 28px; margin: auto; box-shadow: 0 24px 72px #0f233635 }
+    dialog::backdrop { background: #0d203c66 }
+    dialog h2 { margin: 0 36px 4px 0; font-size: 23px; letter-spacing: -.03em }
+    dialog p { margin: 16px 0 0; font-size: 15px; color: #354d5d }
+    dialog .platform { color: #08635b; font-size: 14px; margin-top: 4px }
+    dialog .close { width: 40px; min-height: 40px; padding: 0; justify-content: center; color: #29445b; background: #f1f5f5; position: absolute; right: 18px; top: 19px }
+    dialog .install { margin-top: 21px; width: 100%; min-height: 48px }
     button[hidden] { display: none }
     button:hover { background: #c4e9df }
     :focus-visible { outline: 3px solid #128378; outline-offset: 4px }
     button svg { width: 20px; height: 20px }
     button[data-audible="true"] .silent, button:not([data-audible="true"]) .audible { display: none }
+    @media (max-width: 760px) {
+      header { flex-wrap: wrap }
+      .actions { gap: 8px; flex-wrap: wrap }
+      .download { font-size: 14px; padding: 0 14px }
+    }
     @media (max-width: 600px) {
       body { align-items: start }
       main { width: 100%; padding-top: max(30px, 12svh) }
@@ -52,8 +68,7 @@
     }
     @media (max-height: 549px) and (orientation: landscape) {
       main { padding: 0; width: min(100vw, calc(100svh * 1.777778)) }
-      header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-      button { display: none }
+      header { display: none }
       video { border-radius: 0 }
     }
   </style>
@@ -71,6 +86,7 @@
         </svg>MediHealth Agent</h1>
         <p>从一晚的睡眠，到长期的健康管理。</p>
       </div>
+      <div class="actions">
       <button type="button" id="sound" hidden aria-controls="film">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M11 4 5 9H2v6h3l6 5z"/>
@@ -79,12 +95,40 @@
         </svg>
         <span>开启声音</span>
       </button>
+      <a class="download" id="download" href="https://github.com/2x2xz/MediHealthAgent/releases/tag/mac-preview-1.0.0" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        下载 Mac 版
+      </a>
+      </div>
     </header>
     <video id="film" width="1920" height="1080" autoplay muted playsinline controls controlslist="nodownload"
            preload="auto" poster="assets/poster.jpg" src="assets/MediHealth-Agent.mp4"
            aria-label="MediHealth Agent 产品介绍，含中文字幕"></video>
+    <dialog id="mac" aria-labelledby="mac-title" aria-describedby="requirements">
+      <form method="dialog"><button class="close" aria-label="关闭" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+      </button></form>
+      <h2 id="mac-title">MediHealth Agent</h2>
+      <p class="platform" id="requirements">M 系列芯片 · macOS 15 或更高版本</p>
+      <p>解压后打开应用，选择模拟档案即可体验报告、分期和随访。自由对话与深度解读需自备 DeepSeek API 密钥。</p>
+      <p>体验版未包含原始信号推理模型。应用尚未通过 Apple 公证，系统可能阻止打开。</p>
+      <a class="install" href="https://github.com/2x2xz/MediHealthAgent/releases/download/mac-preview-1.0.0/MediHealth-Agent-1.0.0-macOS-arm64.zip" download>下载体验版 · 31 MB</a>
+    </dialog>
   </main>
   <script>
+    const mac = document.getElementById('mac');
+    document.getElementById('download').addEventListener('click', event => {
+      if (typeof mac.showModal !== 'function' || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      mac.showModal();
+    });
+    mac.addEventListener('click', event => {
+      if (event.target !== mac) return;
+      const rect = mac.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) mac.close();
+    });
     const film = document.getElementById('film');
     const sound = document.getElementById('sound');
     const label = sound.querySelector('span');
